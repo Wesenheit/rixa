@@ -1,6 +1,6 @@
 [project]
 name = "rixa"
-dynamic = ["version"]
+version = "0.0.4.dev0"
 description = "PMIx bootstrap method for modern AI/ML applications"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -29,7 +29,6 @@ jax = ["jax>=0.4.33"]
 [build-system]
 requires = [
     "setuptools>=61.0",
-    "setuptools-scm[simple]>=8.0",
      "wheel",
     "pybind11",
 ]
