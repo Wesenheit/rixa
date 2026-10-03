@@ -106,12 +106,12 @@ docker-publish = "docker push ghcr.io/wesenheit/manylinux-pmix:5.0.9-aarch64 && 
 
 
 #apptainer
-apptainer-build-ngc = {cmd="apptainer build rixa_ngc_25.06_5.0.9.sif scripts/apptainer/ngc_pytorch.def",depends-on = ["clean-src"]}
+apptainer-build-ngc = {cmd="apptainer build rixa_ngc_26.09_5.0.9.sif scripts/apptainer/ngc_pytorch.def",depends-on = ["clean-src"]}
 apptainer-build-slim = {cmd="apptainer build rixa_slim_2.8_12.9_5.0.9.sif scripts/apptainer/slim_pytorch.def",depends-on = ["clean-src"]}
 apptainer-build = {depends-on = ["apptainer-build-ngc", "apptainer-build-slim"]}
 
 #push apptainer
-apptainer-publish-ngc = {cmd = "apptainer push rixa_ngc_25.06_5.0.9.sif oras://registry.mrkap.eu/wesenheit/rixa_ngc_25.06_5.0.9:latest"}
+apptainer-publish-ngc = {cmd = "apptainer push rixa_ngc_26.09_5.0.9.sif oras://registry.mrkap.eu/wesenheit/rixa_ngc_26.09_5.0.9:latest"}
 apptainer-publish-slim = {cmd = "apptainer push rixa_slim_2.8_12.9_5.0.9.sif oras://registry.mrkap.eu/wesenheit/rixa_slim_2.8_12.9_5.0.9:latest"}
 apptainer-publish = {depends-on = ["apptainer-publish-ngc","apptainer-publish-slim"]}
 
