@@ -6,7 +6,7 @@ channel-priority = "disabled"
 preview = ["pixi-build"]
 
 [dependencies]
-python = "3.12.*"
+python = "3.14.*"
 openmpi = ">=5.0"
 libpmix = ">=5.0"
 patchelf = ">=0.17.2,<0.19"
