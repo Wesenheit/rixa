@@ -1,5 +1,5 @@
 [tool.cibuildwheel]
-build = ["cp310-*",]
+build = ["cp311-*",]
 #before-all = "bash {project}/scripts/build_pmix.sh 2>&1 | tee /tmp/pmix-build.log && echo 'BUILD DONE' && ls /tmp/pmix/lib/ || echo 'BUILD FAILED'"
 build-frontend = "build"
 skip = "*-musllinux*"

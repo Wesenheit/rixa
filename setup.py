@@ -14,7 +14,7 @@ core_ext = Extension(
     extra_compile_args=["-O3"],
     # py_limited_api=True,
     define_macros=[
-        ("Py_LIMITED_API", "0x030A0000"),
+        ("Py_LIMITED_API", "0x030B0000"),
     ],
 )
 
@@ -48,5 +48,5 @@ if importlib.util.find_spec("torch"):
 setup(
     ext_modules=ext_modules,
     cmdclass=cmdclass,
-    options={"bdist_wheel": {"py_limited_api": "cp310"}},
+    options={"bdist_wheel": {"py_limited_api": "cp311"}},
 )
