@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euxo pipefail
 
-PMIX_VERSION="5.0.9"
+PMIX_VERSION="5.0.12"
 PMIX_PREFIX="/opt/pmix"
 BUILD_DIR="/tmp/pmix-build"
 
