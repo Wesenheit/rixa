@@ -14,6 +14,13 @@ def pytest_addoption(parser):
         default="1",
         help="Number of MPI processes to spawn for isolated tests (GPU)",
     )
+    parser.addoption(
+        "--launcher",
+        action="store",
+        default="mpirun",
+        choices=["mpirun", "prterun"],
+        help="MPI launcher binary to use for spawning worker processes",
+    )
 
 
 @pytest.fixture
@@ -24,3 +31,8 @@ def nprocs(request):
 @pytest.fixture
 def nprocs_gpu(request):
     return request.config.getoption("--nprocs-gpu")
+
+
+@pytest.fixture
+def launcher(request):
+    return request.config.getoption("--launcher")

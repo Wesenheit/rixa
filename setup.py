@@ -1,6 +1,14 @@
 import importlib.util
 
+import importlib.util
+import sysconfig
+
 from setuptools import Extension, setup
+
+# The limited C API (and abi3 wheels) is not supported on free-threaded
+# builds: the headers #error on Py_LIMITED_API, and cp3XXt interpreters
+# refuse to install abi3-tagged wheels. Only opt in on GIL builds.
+_GIL_DISABLED = bool(sysconfig.get_config_var("Py_GIL_DISABLED"))
 
 core_ext = Extension(
     "rixa.PMIx_core",
@@ -12,10 +20,7 @@ core_ext = Extension(
     libraries=["pmix"],
     language="c++",
     extra_compile_args=["-O3"],
-    # py_limited_api=True,
-    define_macros=[
-        ("Py_LIMITED_API", "0x030B0000"),
-    ],
+    define_macros=[("Py_LIMITED_API", "0x030B0000")] if not _GIL_DISABLED else [],
 )
 
 cmdclass = {}
@@ -48,5 +53,5 @@ if importlib.util.find_spec("torch"):
 setup(
     ext_modules=ext_modules,
     cmdclass=cmdclass,
-    options={"bdist_wheel": {"py_limited_api": "cp311"}},
+    options={} if _GIL_DISABLED else {"bdist_wheel": {"py_limited_api": "cp311"}},
 )

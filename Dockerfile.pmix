@@ -1,12 +1,21 @@
 ARG BASE_IMAGE=quay.io/pypa/manylinux_2_28_x86_64
+ARG PMIX_VERSION
+ARG PRTE_VERSION
 FROM ${BASE_IMAGE}
+
+ARG PMIX_VERSION
+ARG PRTE_VERSION
 
 COPY scripts/build_pmix.sh /tmp/build_pmix.sh
 
 LABEL org.opencontainers.image.source=https://github.com/wesenheit/rixa
 
 RUN chmod +x /tmp/build_pmix.sh && \
-    /tmp/build_pmix.sh && \
+    /tmp/build_pmix.sh "${PMIX_VERSION}" "${PRTE_VERSION}" && \
     rm /tmp/build_pmix.sh
 
-RUN echo "/opt/pmix/lib" > /etc/ld.so.conf.d/pmix.conf && ldconfig
+RUN echo "/opt/pmix/lib" > /etc/ld.so.conf.d/pmix.conf && \
+    echo "/opt/prte/lib" > /etc/ld.so.conf.d/prte.conf && \
+    ldconfig
+
+ENV PATH="/opt/prte/bin:${PATH}"

@@ -34,12 +34,12 @@ if is_worker():
 
 
 @pytest.mark.gpu
-def test_nvshmem_init_isolated(nprocs_gpu):
+def test_nvshmem_init_isolated(nprocs_gpu, launcher):
     env = os.environ.copy()
     env[WORKER_ENV_VAR] = "1"
 
     cmd = [
-        "mpirun",
+        launcher,
         "-n",
         nprocs_gpu,
         "-x",

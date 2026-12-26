@@ -31,12 +31,12 @@ if is_worker():
 
 
 @pytest.mark.cpu
-def test_pmix_set_get_wait(nprocs):
+def test_pmix_set_get_wait(nprocs, launcher):
     env = os.environ.copy()
     env["RIXA_WORKER_MODE"] = "1"
 
     cmd = [
-        "mpirun",
+        launcher,
         "-n",
         nprocs,
         "-x",

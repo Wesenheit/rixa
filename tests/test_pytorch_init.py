@@ -33,12 +33,12 @@ if is_worker():
 
 
 @pytest.mark.cpu
-def test_pytorch_init_isolated(nprocs):
+def test_pytorch_init_isolated(nprocs, launcher):
     env = os.environ.copy()
     env[WORKER_ENV_VAR] = "1"
 
     cmd = [
-        "mpirun",
+        launcher,
         "-n",
         nprocs,
         "-x",

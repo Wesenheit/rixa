@@ -24,3 +24,4 @@ wheelhouse/
 docs/_build/*
 
 *.sif
+.pip-cache/
