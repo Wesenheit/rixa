@@ -21,7 +21,8 @@ if is_worker():
         is_init = torch.distributed.is_initialized()
 
         if is_init:
-            a = torch.tensor(1.0, device="cuda")
+            device = torch.distributed.get_rank()
+            a = torch.tensor(1.0, device=f"cuda:{device}")
             torch.distributed.all_reduce(a)
             torch.distributed.destroy_process_group()
             print("PYTORCH_WORKER_CLEAN_EXIT")

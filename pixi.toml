@@ -69,9 +69,10 @@ pybind11 = "*"
 
 [tasks]
 build = "pip install --no-build-isolation -e ."
-test-gpu = "pytest tests -v"
+build-gpu = { cmd = "pip install --no-build-isolation -e .", default-environment = "linux-gpu" }
+test-gpu = { cmd = "pytest tests -v", default-environment = "linux-gpu" }
 test-cpu = "pytest tests -v -m cpu"
-ci-gpu = { depends-on = ["build", "test-gpu"] }
+ci-gpu = { depends-on = ["build-gpu", "test-gpu"] }
 ci-cpu = { depends-on = ["build", "test-cpu"] }
 
 ## CLEAN AND TEST OBJECTS
