@@ -8,7 +8,10 @@ ANNOTATIONS=$(mktemp)
 trap 'rm -f "$ANNOTATIONS"' EXIT
 
 apptainer inspect --json --labels "$SIF" \
-  | jq '{"$manifest": .data.attributes.labels}' > "$ANNOTATIONS"
+  | jq '{"$manifest": (.data.attributes.labels | with_entries(select(
+      (.key | startswith("rixa."))
+      or ((.key | test("^com\\.nvidia\\..*\\.version$")) and .value != "")
+    )))}' > "$ANNOTATIONS"
 
 TAG=$(jq -r '
   def need($k): .[$k] // error("Missing label \($k), rebuild the SIF");
