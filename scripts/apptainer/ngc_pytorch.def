@@ -1,6 +1,16 @@
 Bootstrap: docker
 From: nvcr.io/nvidia/pytorch:26.09-py3
 
+%arguments
+    PYTORCH_TAG=26.09-py3
+    PMIX_VERSION=5.0.12
+    PRTE_VERSION=3.0.14
+
+%labels
+    rixa.pytorch.base {{ PYTORCH_TAG }}
+    rixa.pmix.version {{ PMIX_VERSION }}
+    rixa.prrte.version {{ PRTE_VERSION }}
+
 %files
 	scripts/build_pmix.sh /opt/build_pmix.sh
 	src /opt/rixa/src
@@ -19,6 +29,8 @@ From: nvcr.io/nvidia/pytorch:26.09-py3
 	cd /opt/rixa
 	pip install --no-cache-dir --no-build-isolation .
 
+	RIXA_VERSION=$(python -c "from importlib.metadata import version; print(version('rixa'))")
+	echo "rixa.version $RIXA_VERSION" >> "$APPTAINER_LABELS"
 
 %environment
     export PMIX_PREFIX=/opt/pmix
